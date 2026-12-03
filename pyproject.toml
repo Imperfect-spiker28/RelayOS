@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "relayos"
+version = "0.1.0"
+description = "Policy-gated workflow orchestrator with planning, approvals, SQLite recovery, and GitHub/Telegram connectors."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Anwin C M", email = "Anwincm8@gmail.com"}]
+dependencies = []
+
+[project.scripts]
+relayos = "relayos.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
