@@ -1,0 +1,31 @@
+{
+  "name": "Release Notification Pipeline",
+  "goal": "Publish release notes and notify Telegram channel",
+  "steps": [
+    {
+      "name": "Log release prep",
+      "connector": "shell",
+      "action": "echo",
+      "payload": {
+        "message": "Preparing v0.1.0 release"
+      }
+    },
+    {
+      "name": "Create GitHub release",
+      "connector": "github",
+      "action": "create_release",
+      "payload": {
+        "repo": "Imperfect-spiker28/SiteSentinel",
+        "tag": "v0.1.0"
+      }
+    },
+    {
+      "name": "Notify Telegram",
+      "connector": "telegram",
+      "action": "send_message",
+      "payload": {
+        "text": "SiteSentinel v0.1.0 released"
+      }
+    }
+  ]
+}
