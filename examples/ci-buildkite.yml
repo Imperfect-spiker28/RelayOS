@@ -1,0 +1,3 @@
+steps:
+  - label: ':python: RelayOS'
+    command: 'pip install -e . pytest && pytest -q'
